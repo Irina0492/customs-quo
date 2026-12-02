@@ -1,1 +1,1119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контрольный тест: Организация таможенного контроля (30 вопросов)</title>
+<style>
+  :root {
+    --primary: #1a4b84;
+    --primary-hover: #133966;
+    --bg: #f4f6f9;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --error: #b91c1c;
+    --error-bg: #fee2e2;
+    --accent: #0284c7;
+  }
 
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 20px 12px;
+  }
+
+  .container {
+    max-width: 840px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+
+  .header {
+    background: var(--primary);
+    color: #fff;
+    padding: 20px 28px;
+  }
+
+  .header h1 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .header p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+
+  .student-badge {
+    display: inline-block;
+    margin-top: 10px;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+  }
+
+  .content {
+    padding: 28px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* Start Screen */
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(26, 75, 132, 0.15);
+  }
+
+  .rules-box {
+    background: #f8fafc;
+    border-left: 4px solid var(--accent);
+    padding: 14px 16px;
+    border-radius: 6px;
+    margin-bottom: 22px;
+    font-size: 0.92rem;
+    color: #334155;
+  }
+
+  .rules-box ul {
+    margin-left: 18px;
+    margin-top: 6px;
+  }
+
+  .rules-box li {
+    margin-bottom: 4px;
+  }
+
+  /* Quiz Progress & Navigation */
+  .progress-wrap {
+    margin-bottom: 18px;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .progress-bar {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  .q-nav-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 22px;
+  }
+
+  .q-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text);
+    transition: all 0.15s;
+  }
+
+  .q-dot:hover {
+    border-color: var(--primary);
+  }
+
+  .q-dot.answered {
+    background: #dbeafe;
+    border-color: #3b82f6;
+    color: #1e40af;
+  }
+
+  .q-dot.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Question Card */
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .q-num {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .q-type-badge {
+    font-size: 0.78rem;
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 2px 9px;
+    border-radius: 99px;
+    font-weight: 600;
+  }
+
+  .q-text {
+    font-size: 1.08rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+    color: #0f172a;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #fff;
+  }
+
+  .option-item:hover {
+    border-color: #94a3b8;
+    background: #f8fafc;
+  }
+
+  .option-item.selected {
+    border-color: var(--primary);
+    background: #eff6ff;
+  }
+
+  .option-item input {
+    margin-top: 4px;
+    accent-color: var(--primary);
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .option-label {
+    font-size: 0.96rem;
+    cursor: pointer;
+    flex: 1;
+  }
+
+  /* Buttons */
+  .nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s, opacity 0.2s;
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+  }
+
+  .btn-secondary {
+    background: #e2e8f0;
+    color: #1e293b;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: #cbd5e1;
+  }
+
+  .btn-finish {
+    background: #15803d;
+    color: #fff;
+  }
+
+  .btn-finish:hover {
+    background: #166534;
+  }
+
+  /* Results Screen */
+  .result-summary {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+
+  .result-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 14px;
+  }
+
+  .grade-badge {
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+  }
+
+  .stat-card {
+    background: #fff;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .stat-title {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .stat-val {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .review-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .review-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .review-item.correct {
+    border-left: 5px solid var(--success);
+  }
+
+  .review-item.wrong {
+    border-left: 5px solid var(--error);
+  }
+
+  .review-q {
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 0.98rem;
+  }
+
+  .review-ans {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+  }
+
+  .review-ans span.tag-user {
+    font-weight: 600;
+  }
+
+  .review-ans.is-wrong span.tag-user {
+    color: var(--error);
+  }
+
+  .review-ans.is-right span.tag-user {
+    color: var(--success);
+  }
+
+  .review-correct-list {
+    font-size: 0.9rem;
+    color: var(--success);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .review-explanation {
+    font-size: 0.86rem;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 9px 12px;
+    border-radius: 6px;
+  }
+
+  .error-msg {
+    color: var(--error);
+    font-size: 0.88rem;
+    margin-top: 6px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Контрольное тестирование: Организация таможенного контроля</h1>
+    <p>Дисциплина «Организация таможенного контроля товаров и транспортных средств» (4 курс)</p>
+    <div id="headerStudentInfo" class="student-badge hidden"></div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="startScreen" class="content">
+    <div class="rules-box">
+      <strong>Регламент прохождения теста:</strong>
+      <ul>
+        <li>Всего вопросов: <strong>30</strong> (с выбором одного или нескольких правильных вариантов).</li>
+        <li>Порядок вопросов и вариантов ответа перемешивается случайным образом.</li>
+        <li>Во время тестирования подсказки и правильные ответы <strong>скрыты</strong>; вы можете свободно возвращаться к любому вопросу до нажатия кнопки «Завершить тест».</li>
+        <li>Подробный разбор ошибок и оценка отобразятся сразу после завершения работы.</li>
+      </ul>
+    </div>
+
+    <div class="form-group">
+      <label for="studentName">ФИО студента *</label>
+      <input type="text" id="studentName" placeholder="Например: Иванов Иван Иванович" autocomplete="off">
+    </div>
+
+    <div class="form-group">
+      <label for="studentGroup">Номер учебной группы *</label>
+      <input type="text" id="studentGroup" placeholder="Например: ТД-401" autocomplete="off">
+      <div id="formError" class="error-msg">Пожалуйста, заполните ФИО и номер группы для начала теста.</div>
+    </div>
+
+    <button class="btn btn-primary" onclick="startQuiz()">Начать тестирование</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen" class="content hidden">
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span id="progressText">Вопрос 1 из 30</span>
+        <span id="answeredCountText">Отвечено: 0 из 30</span>
+      </div>
+      <div class="progress-bar">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <div id="qNavGrid" class="q-nav-grid"></div>
+
+    <div class="q-meta">
+      <span id="qNumberLabel" class="q-num">Вопрос 1</span>
+      <span id="qTypeBadge" class="q-type-badge">Один вариант ответа</span>
+    </div>
+
+    <div id="qText" class="q-text"></div>
+    <div id="optionsList" class="options-list"></div>
+
+    <div class="nav-buttons">
+      <button id="prevBtn" class="btn btn-secondary" onclick="prevQuestion()">← Назад</button>
+      <div style="display:flex; gap:10px;">
+        <button id="nextBtn" class="btn btn-primary" onclick="nextQuestion()">Далее →</button>
+        <button id="finishBtn" class="btn btn-finish" onclick="confirmFinish()">Завершить тест</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="content hidden">
+    <div class="result-summary">
+      <div class="result-header">
+        <div>
+          <div style="font-size:0.85rem; color:var(--muted);">Протокол тестирования</div>
+          <div id="resStudent" style="font-size:1.15rem; font-weight:700;"></div>
+          <div id="resMeta" style="font-size:0.86rem; color:var(--muted); margin-top:2px;"></div>
+        </div>
+        <div id="resGradeBadge" class="grade-badge"></div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-title">Правильных ответов</div>
+          <div id="resScore" class="stat-val"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title">Процент выполнения</div>
+          <div id="resPercent" class="stat-val"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title">Затраченное время</div>
+          <div id="resTime" class="stat-val"></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom: 22px; display: flex; gap: 10px; flex-wrap: wrap;">
+      <button class="btn btn-primary" onclick="restartQuiz()">Пройти заново (перемешать)</button>
+      <button class="btn btn-secondary" onclick="window.print()">Распечатать / Сохранить в PDF</button>
+    </div>
+
+    <div class="review-title">Подробный разбор ответов:</div>
+    <div id="reviewList"></div>
+  </div>
+</div>
+
+<script>
+const rawQuestions = [
+  {
+    q: "Таможенные органы применяют … для определения товаров, транспортных средств международной перевозки, документов и лиц, подлежащих таможенному контролю, форм таможенного контроля, применяемых к таким товарам, транспортным средствам международной перевозки, документам и лицам, а также степени проведения таможенного контроля:",
+    multi: false,
+    options: [
+      { text: "систему управления рисками", correct: true },
+      { text: "технические средства таможенного контроля", correct: false },
+      { text: "нормативно-правовые акты", correct: false },
+      { text: "служебных собак", correct: false }
+    ],
+    explanation: "Согласно ст. 310 и гл. 50 ТК ЕАЭС (ст. 376), таможенные органы применяют систему управления рисками (СУР) для выбора объектов и форм таможенного контроля."
+  },
+  {
+    q: "Срок проведения таможенной экспертизы не может превышать … со дня принятия таможенным экспертом (экспертом) материалов к производству, если менее продолжительный срок не установлен законодательством государств-членов:",
+    multi: false,
+    options: [
+      { text: "20 рабочих дней", correct: true },
+      { text: "30 календарных дней", correct: false },
+      { text: "10 календарных дней", correct: false }
+    ],
+    explanation: "Согласно п. 1 ст. 390 ТК ЕАЭС, срок проведения таможенной экспертизы не может превышать 20 рабочих дней со дня принятия материалов к производству (в ранее действовавшем ТК ТС было 20 рабочих дней, в исходном варианте теста указаны календарные дни — правильный ориентир по ТК ЕАЭС: 20 рабочих дней)."
+  },
+  {
+    q: "Зонами таможенного контроля являются (несколько вариантов ответов):",
+    multi: true,
+    options: [
+      { text: "территории магазинов беспошлинной торговли", correct: true },
+      { text: "места перемещения товаров через таможенную границу", correct: true },
+      { text: "территории таможенных складов", correct: true },
+      { text: "территории складов временного хранения", correct: true },
+      { text: "территории любых предприятий-участников внешнеэкономической деятельности", correct: false }
+    ],
+    explanation: "Согласно ст. 319 ТК ЕАЭС, зонами таможенного контроля (ЗТК) являются места перемещения товаров через таможенную границу, территории СВХ, таможенных складов, свободных складов, магазинов беспошлинной торговли и иные установленные места."
+  },
+  {
+    q: "Форма таможенного контроля, которая является исключительной формой, проводится по письменному решению руководителя (начальника) таможенного органа либо лица, его замещающего, при наличии достаточных оснований полагать, что физическое лицо скрывает при себе и добровольно не выдает товары, перемещаемые с нарушением права ЕАЭС:",
+    multi: false,
+    options: [
+      { text: "личный таможенный досмотр", correct: true },
+      { text: "таможенный досмотр", correct: false },
+      { text: "таможенная проверка", correct: false }
+    ],
+    explanation: "Ст. 329 ТК ЕАЭС определяет личный таможенный досмотр как исключительную форму таможенного контроля, требующую письменного решения начальника таможенного органа."
+  },
+  {
+    q: "Таможенный осмотр отличается от таможенного досмотра:",
+    multi: false,
+    options: [
+      { text: "отсутствием вскрытия помещений транспортных средств или упаковок товаров и нарушения средств идентификации", correct: true },
+      { text: "проведением исключительно на территории склада временного хранения", correct: false },
+      { text: "проведением только при участии специалиста или эксперта", correct: false }
+    ],
+    explanation: "Согласно ст. 327 и ст. 328 ТК ЕАЭС, таможенный осмотр проводится без вскрытия упаковки товаров и без нарушения пломб, тогда как таможенный досмотр связан со вскрытием и проверкой содержимого."
+  },
+  {
+    q: "При проведении таможенного контроля должностные лица таможенных органов задерживают товары и документы на них, а именно (выберите подходящие основания по гл. 51 ТК ЕАЭС):",
+    multi: true,
+    options: [
+      { text: "при невозможности вывоза товаров или неосуществлении их немедленного вывоза при отказе во ввозе", correct: true },
+      { text: "товары, не помещенные под таможенную процедуру, по истечении срока временного хранения товаров", correct: true },
+      { text: "товары, являющиеся предметами административных правонарушений или преступлений (изъятие/арест в рамках КоАП/УПК)", correct: false }
+    ],
+    explanation: "Согласно ст. 379 ТК ЕАЭС, задержанию подлежат товары, не являющиеся предметами АП или преступлений (например, при истечении срока временного хранения, неосуществлении немедленного вывоза запрещенных к ввозу товаров). Предметы АП и преступлений изымаются в рамках процессуального законодательства."
+  },
+  {
+    q: "Формами таможенного контроля согласно ст. 322 ТК ЕАЭС являются (несколько вариантов ответов):",
+    multi: true,
+    options: [
+      { text: "таможенный осмотр", correct: true },
+      { text: "таможенная проверка", correct: true },
+      { text: "устный опрос", correct: false },
+      { text: "таможенная экспертиза", correct: false }
+    ],
+    explanation: "В ст. 322 ТК ЕАЭС закреплены 7 форм таможенного контроля (включая таможенный осмотр и таможенную проверку). Устный опрос и назначение таможенной экспертизы — это меры, обеспечивающие проведение таможенного контроля (ст. 338 ТК ЕАЭС)."
+  },
+  {
+    q: "Таможенный контроль проводится должностными лицами таможенных органов в отношении (несколько вариантов ответов):",
+    multi: true,
+    options: [
+      { text: "порядка использования транспортных средств международной перевозки", correct: true },
+      { text: "товаров, в том числе транспортных средств, перемещаемых через таможенную границу и (или) подлежащих декларированию", correct: true },
+      { text: "лиц, пересекающих таможенную границу", correct: true },
+      { text: "деятельности лиц, связанной с перемещением товаров через таможенную границу и оказанием услуг в сфере таможенного дела", correct: true }
+    ],
+    explanation: "Все перечисленные категории входят в перечень объектов таможенного контроля в соответствии со ст. 311 ТК ЕАЭС."
+  },
+  {
+    q: "Ввозимые товары считаются находящимися под таможенным контролем до:",
+    multi: false,
+    options: [
+      { text: "помещения под таможенные процедуры выпуска для внутреннего потребления (за исключением условно выпущенных товаров) или реимпорта", correct: true },
+      { text: "момента пересечения государственной границы", correct: false },
+      { text: "помещения товаров под таможенную процедуру таможенного транзита", correct: false },
+      { text: "момента подачи декларации на товары", correct: false }
+    ],
+    explanation: "Согласно п. 2 ст. 14 ТК ЕАЭС, ввозимые товары находятся под таможенным контролем с момента пересечения таможенной границы до помещения под процедуры выпуска для внутреннего потребления (кроме условно выпущенных) или реимпорта, либо до приобретения условно выпущенными товарами статуса товаров Союза."
+  },
+  {
+    q: "Форма таможенного контроля, заключающаяся в получении должностными лицами таможенных органов сведений от перевозчиков, декларантов и иных лиц, располагающих такими сведениями, оформляемая в письменном виде, – это:",
+    multi: false,
+    options: [
+      { text: "получение объяснений", correct: true },
+      { text: "проверка таможенных, иных документов и (или) сведений", correct: false },
+      { text: "таможенная проверка", correct: false }
+    ],
+    explanation: "Ст. 323 ТК ЕАЭС: получение объяснений — форма таможенного контроля, заключающаяся в получении должностными лицами таможенных органов сведений, имеющих значение для проведения таможенного контроля, от перевозчиков, декларантов и иных лиц."
+  },
+  {
+    q: "Форма таможенного контроля, заключающаяся в проведении визуального осмотра товаров, в том числе транспортных средств и багажа физических лиц без вскрытия и нарушения целостности обследуемых объектов, – это:",
+    multi: false,
+    options: [
+      { text: "таможенный осмотр", correct: true },
+      { text: "таможенный досмотр", correct: false },
+      { text: "личный таможенный досмотр", correct: false },
+      { text: "таможенный осмотр помещений и территорий", correct: false }
+    ],
+    explanation: "Ст. 327 ТК ЕАЭС определяет таможенный осмотр как визуальный осмотр товаров, в том числе транспортных средств и багажа физических лиц, без вскрытия и нарушения целостности."
+  },
+  {
+    q: "Таможенный контроль – это:",
+    multi: false,
+    options: [
+      { text: "совокупность совершаемых таможенными органами действий, направленных на проверку и (или) обеспечение соблюдения международных договоров и актов в сфере таможенного регулирования и законодательства государств-членов о таможенном регулировании", correct: true },
+      { text: "совокупность целей и задач по проверке товаров на таможенной границе ЕАЭС", correct: false },
+      { text: "совокупность мер, осуществляемых исключительно на складах временного хранения", correct: false }
+    ],
+    explanation: "Официальное определение закреплено в пп. 41 п. 1 ст. 2 ТК ЕАЭС."
+  },
+  {
+    q: "Объекты таможенного контроля – это (несколько вариантов ответов):",
+    multi: true,
+    options: [
+      { text: "товары, в том числе транспортные средства, перемещаемые через таможенную границу", correct: true },
+      { text: "таможенные и иные документы, а также сведения, содержащиеся в них", correct: true },
+      { text: "деятельность лиц, связанная с перемещением товаров через таможенную границу, оказанием услуг в сфере таможенного дела", correct: true },
+      { text: "помещения или открытые площадки, предназначенные для СВХ, ТС, СС, МБТ либо используемые УЭО", correct: true },
+      { text: "лица, пересекающие таможенную границу", correct: true }
+    ],
+    explanation: "Полный перечень объектов таможенного контроля закреплен в ст. 311 ТК ЕАЭС."
+  },
+  {
+    q: "Товары Союза — это товары (укажите верную характеристику по ст. 2 ТК ЕАЭС):",
+    multi: false,
+    options: [
+      { text: "находящиеся на таможенной территории Союза, полностью произведенные (добытые, выращенные) на территории Союза либо приобретшие статус товаров Союза в соответствии с ТК ЕАЭС", correct: true },
+      { text: "находящиеся под таможенным контролем иностранные товары", correct: false },
+      { text: "ввезенные на таможенную территорию для переработки на таможенной территории", correct: false },
+      { text: "изготовленные на предприятии иностранного государства и не прошедшие таможенную очистку", correct: false }
+    ],
+    explanation: "Согласно пп. 47 п. 1 ст. 2 ТК ЕАЭС, к товарам Союза относятся полностью произведенные в ЕАЭС товары, а также иностранные товары, выпущенные для внутреннего потребления и приобретшие статус товаров Союза."
+  },
+  {
+    q: "Иностранными (импортными) являются товары:",
+    multi: false,
+    options: [
+      { text: "не являющиеся товарами Союза, в том числе утратившие статус товаров Союза в соответствии с ТК ЕАЭС", correct: true },
+      { text: "полностью произведенные в странах — участницах ЕАЭС", correct: false },
+      { text: "помещенные под таможенную процедуру экспорта и не вывезенные за пределы территории", correct: false }
+    ],
+    explanation: "Согласно пп. 12 п. 1 ст. 2 ТК ЕАЭС, иностранные товары — это товары, не являющиеся товарами Союза."
+  },
+  {
+    q: "Сколько форм таможенного контроля закреплено в статье 322 действующего Таможенного кодекса ЕАЭС?",
+    multi: false,
+    options: [
+      { text: "7", correct: true },
+      { text: "12", correct: false },
+      { text: "10", correct: false },
+      { text: "17", correct: false }
+    ],
+    explanation: "В ст. 322 ТК ЕАЭС закреплено ровно 7 форм таможенного контроля (в прежнем ТК ТС их было 12, часть из них в ТК ЕАЭС переведена в разряд мер, обеспечивающих проведение ТК)."
+  },
+  {
+    q: "Какой из принципов является основополагающим при проведении таможенного контроля таможенными органами (ст. 310 ТК ЕАЭС)?",
+    multi: false,
+    options: [
+      { text: "выборочности", correct: true },
+      { text: "презумпции виновности участников ВЭД", correct: false },
+      { text: "сплошного физического досмотра всех партий", correct: false },
+      { text: "диспозитивности", correct: false }
+    ],
+    explanation: "Согласно п. 1 ст. 310 ТК ЕАЭС, при проведении таможенного контроля таможенные органы исходят из принципа выборочности объектов таможенного контроля, форм таможенного контроля и мер, обеспечивающих его проведение."
+  },
+  {
+    q: "Что из перечисленного НЕ является местом проведения таможенного контроля согласно ст. 312 ТК ЕАЭС?",
+    multi: false,
+    options: [
+      { text: "любые жилые помещения граждан без судебного решения и оснований, предусмотренных законом", correct: true },
+      { text: "зоны таможенного контроля", correct: false },
+      { text: "места нахождения таможенных органов", correct: false },
+      { text: "места нахождения товаров, подлежащих таможенному контролю", correct: false }
+    ],
+    explanation: "Согласно ст. 312 ТК ЕАЭС, таможенный контроль проводится в ЗТК, в местах нахождения таможенных органов, в местах нахождения товаров/документов и иных местах, определенных законодательством, но не в произвольных жилых помещениях."
+  },
+  {
+    q: "Кто вправе присутствовать при проведении таможенного осмотра товаров (ст. 327 ТК ЕАЭС)?",
+    multi: false,
+    options: [
+      { text: "декларант, иные лица, обладающие полномочиями в отношении товаров, и их представители", correct: true },
+      { text: "только должностные лица пограничной службы", correct: false },
+      { text: "только перевозчик без права участия декларанта", correct: false }
+    ],
+    explanation: "Согласно п. 3 ст. 327 ТК ЕАЭС, декларант, иные лица, обладающие полномочиями в отношении товаров, и их представители вправе по собственной инициативе присутствовать при проведении таможенного осмотра."
+  },
+  {
+    q: "Личный таможенный досмотр проводится только при наличии оснований полагать, что физическое лицо скрывает товары…",
+    multi: false,
+    options: [
+      { text: "при себе (на теле, в одежде) и добровольно их не выдает", correct: true },
+      { text: "в багажном отделении рейсового автобуса", correct: false },
+      { text: "в грузовом автомобиле", correct: false },
+      { text: "в морском контейнере", correct: false }
+    ],
+    explanation: "Ст. 329 ТК ЕАЭС: личный таможенный досмотр применяется при наличии достаточных оснований полагать, что физическое лицо скрывает при себе и добровольно не выдает товары."
+  },
+  {
+    q: "Пункт пропуска через государственную границу РФ для целей таможенного контроля – это:",
+    multi: false,
+    options: [
+      { text: "территория (акватория) в пределах железнодорожной, автомобильной станции или вокзала, морского, речного порта, аэропорта, военного аэродрома, открытых для международных сообщений, где осуществляются пограничный, таможенный и иные виды контроля", correct: true },
+      { text: "любая территория в пределах приграничного населенного пункта", correct: false },
+      { text: "любой коммерческий склад временного хранения", correct: false },
+      { text: "офис таможенного представителя", correct: false }
+    ],
+    explanation: "Определение пункта пропуска закреплено в Законе РФ «О Государственной границе Российской Федерации» и используется в таможенном законодательстве."
+  },
+  {
+    q: "Максимальный срок для совершения таможенных операций, связанных с регистрацией или отказом в регистрации таможенной декларации (а также базовый срок выпуска товаров при отсутствии рисков), согласно ТК ЕАЭС составляет:",
+    multi: false,
+    options: [
+      { text: "1 час с момента подачи (для регистрации) / 4 часа с момента регистрации (для выпуска товаров без выявленных рисков)", correct: true },
+      { text: "24 часа во всех случаях", correct: false },
+      { text: "10 рабочих дней по умолчанию для любой декларации", correct: false },
+      { text: "48 часов", correct: false }
+    ],
+    explanation: "Согласно ст. 111 и ст. 119 ТК ЕАЭС, регистрация ДТ занимает не более 1 часа рабочего времени, а базовый срок выпуска товаров — 4 часа с момента регистрации ДТ (или до конца следующего рабочего дня при подаче менее чем за 4 часа до окончания работы)."
+  },
+  {
+    q: "При ввозе товаров на таможенную территорию ЕАЭС таможенный контроль начинается:",
+    multi: false,
+    options: [
+      { text: "с момента пересечения товарами таможенной границы Союза", correct: true },
+      { text: "с момента подачи декларации на товары", correct: false },
+      { text: "после выгрузки товаров на склад временного хранения", correct: false },
+      { text: "после уплаты таможенных пошлин и налогов", correct: false }
+    ],
+    explanation: "Согласно п. 1 ст. 14 ТК ЕАЭС, ввозимые товары находятся под таможенным контролем с момента пересечения таможенной границы Союза."
+  },
+  {
+    q: "Система управления рисками (СУР) используется таможенными органами прежде всего для:",
+    multi: false,
+    options: [
+      { text: "обеспечения выборочности таможенного контроля и сосредоточения внимания на областях повышенного риска", correct: true },
+      { text: "проведения сплошного досмотра 100% перемещаемых товаров", correct: false },
+      { text: "искусственного увеличения времени таможенного оформления", correct: false },
+      { text: "отмены обязанности по уплате таможенных платежей", correct: false }
+    ],
+    explanation: "Согласно ст. 376 ТК ЕАЭС, СУР применяется для обеспечения эффективного использования ресурсов таможенных органов за счет выборочности контроля."
+  },
+  {
+    q: "Профиль риска в СУР – это:",
+    multi: false,
+    options: [
+      { text: "совокупность сведений об области риска, индикаторах риска, а также указания о применении необходимых мер по предотвращению или минимизации рисков", correct: true },
+      { text: "реестр всех участников внешнеэкономической деятельности", correct: false },
+      { text: "перечень запрещенных к ввозу товаров", correct: false },
+      { text: "график работы таможенного поста", correct: false }
+    ],
+    explanation: "Определение профиля риска закреплено в ст. 376 ТК ЕАЭС."
+  },
+  {
+    q: "К техническим средствам таможенного контроля (ТСТК) относятся:",
+    multi: false,
+    options: [
+      { text: "инспекционно-досмотровые комплексы (ИДК), досмотровая рентгеновская техника, металлодетекторы, досмотровые щупы, эндоскопы", correct: true },
+      { text: "только офисные персональные компьютеры", correct: false },
+      { text: "табельное огнестрельное оружие", correct: false },
+      { text: "служебный автотранспорт для перевозки сотрудников", correct: false }
+    ],
+    explanation: "Перечень ТСТК утвержден законодательством РФ (в т. ч. Приказом Минфина/ФТС России) и включает приборы для неинтрузивного и инструментального обследования объектов."
+  },
+  {
+    q: "Использование инспекционно-досмотровых комплексов (ИДК) позволяет:",
+    multi: false,
+    options: [
+      { text: "получать рентгеновское изображение содержимого контейнеров и транспортных средств без их вскрытия и разгрузки", correct: true },
+      { text: "проводить точный молекулярно-химический анализ состава вещества", correct: false },
+      { text: "полностью заменять лабораторную таможенную экспертизу", correct: false },
+      { text: "автоматически списывать таможенные платежи", correct: false }
+    ],
+    explanation: "ИДК применяются при таможенном осмотре для неинтрузивного сканирования крупногабаритных грузов и транспортных средств без нарушения пломб и разгрузки."
+  },
+  {
+    q: "Каким нормативным правовым актом ЕАЭС утверждены единые формы «Акт таможенного досмотра (осмотра)» и «Акт отбора проб и (или) образцов»?",
+    multi: false,
+    options: [
+      { text: "Решением Комиссии Таможенного союза от 20.05.2010 № 260", correct: true },
+      { text: "Федеральным законом от 03.08.2018 № 289-ФЗ", correct: false },
+      { text: "Кодексом Российской Федерации об административных правонарушениях", correct: false }
+    ],
+    explanation: "Формы таможенных документов, включая Акт таможенного досмотра (осмотра) и Акт отбора проб и (или) образцов, утверждены Решением Комиссии Таможенного союза № 260."
+  },
+  {
+    q: "В форме «Акт таможенного досмотра (осмотра)» (утв. Решением КТС № 260) отметка о виде проведенного контроля проставляется:",
+    multi: false,
+    options: [
+      { text: "в отдельном реквизите путем указания «X» в соответствующем поле («проведен таможенный досмотр» или «проведен таможенный осмотр»)", correct: true },
+      { text: "только от руки на полях документа красной ручкой", correct: false },
+      { text: "вид контроля в акте не указывается", correct: false }
+    ],
+    explanation: "В шапке формы Акта таможенного досмотра (осмотра) предусмотрены два отдельных поля-чекбокса для выбора: проведен таможенный досмотр или проведен таможенный осмотр."
+  },
+  {
+    q: "В каком количестве экземпляров по общему правилу составляется Акт таможенного досмотра (осмотра) товаров и транспортных средств (ст. 327, 328 ТК ЕАЭС)?",
+    multi: false,
+    options: [
+      { text: "в двух экземплярах (один для таможенного органа, второй вручается/направляется декларанту либо иному лицу, обладающему полномочиями в отношении товаров)", correct: true },
+      { text: "в одном экземпляре, который остается исключительно в архиве поста", correct: false },
+      { text: "в четырех экземплярах", correct: false }
+    ],
+    explanation: "Согласно п. 7 ст. 327 и п. 7 ст. 328 ТК ЕАЭС, акт составляется в двух экземплярах, один из которых вручается (направляется) декларанту или иному лицу, обладающему полномочиями в отношении товаров."
+  }
+];
+
+let questions = [];
+let currentIdx = 0;
+let userAnswers = [];
+let studentName = "";
+let studentGroup = "";
+let startTime = null;
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function prepareQuizData() {
+  const shuffledQ = shuffleArray(rawQuestions);
+  questions = shuffledQ.map(item => ({
+    q: item.q,
+    multi: item.multi,
+    options: shuffleArray(item.options),
+    explanation: item.explanation
+  }));
+  userAnswers = questions.map(() => []);
+  currentIdx = 0;
+}
+
+function startQuiz() {
+  const nameInput = document.getElementById("studentName").value.trim();
+  const groupInput = document.getElementById("studentGroup").value.trim();
+  const errEl = document.getElementById("formError");
+
+  if (!nameInput || !groupInput) {
+    errEl.style.display = "block";
+    return;
+  }
+  errEl.style.display = "none";
+
+  studentName = nameInput;
+  studentGroup = groupInput;
+  startTime = new Date();
+
+  const badge = document.getElementById("headerStudentInfo");
+  badge.textContent = `Студент: ${studentName} | Группа: ${studentGroup}`;
+  badge.classList.remove("hidden");
+
+  prepareQuizData();
+
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("quizScreen").classList.remove("hidden");
+
+  renderNavGrid();
+  renderQuestion();
+}
+
+function renderNavGrid() {
+  const grid = document.getElementById("qNavGrid");
+  grid.innerHTML = "";
+  questions.forEach((_, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "q-dot";
+    btn.textContent = idx + 1;
+    if (idx === currentIdx) btn.classList.add("active");
+    else if (userAnswers[idx].length > 0) btn.classList.add("answered");
+
+    btn.onclick = () => {
+      currentIdx = idx;
+      renderNavGrid();
+      renderQuestion();
+    };
+    grid.appendChild(btn);
+  });
+}
+
+function renderQuestion() {
+  const qObj = questions[currentIdx];
+  const total = questions.length;
+
+  document.getElementById("progressText").textContent = `Вопрос ${currentIdx + 1} из ${total}`;
+  const answeredCount = userAnswers.filter(a => a.length > 0).length;
+  document.getElementById("answeredCountText").textContent = `Отвечено: ${answeredCount} из ${total}`;
+  document.getElementById("progressFill").style.width = `${((currentIdx + 1) / total) * 100}%`;
+
+  document.getElementById("qNumberLabel").textContent = `Вопрос ${currentIdx + 1}`;
+  document.getElementById("qTypeBadge").textContent = qObj.multi
+    ? "Несколько вариантов ответа"
+    : "Один вариант ответа";
+
+  document.getElementById("qText").textContent = qObj.q;
+
+  const list = document.getElementById("optionsList");
+  list.innerHTML = "";
+
+  qObj.options.forEach((opt, optIdx) => {
+    const isSelected = userAnswers[currentIdx].includes(optIdx);
+    const label = document.createElement("label");
+    label.className = "option-item" + (isSelected ? " selected" : "");
+
+    const input = document.createElement("input");
+    input.type = qObj.multi ? "checkbox" : "radio";
+    input.name = "q_option";
+    input.checked = isSelected;
+
+    input.onchange = () => handleSelect(optIdx);
+
+    const span = document.createElement("span");
+    span.className = "option-label";
+    span.textContent = opt.text;
+
+    label.appendChild(input);
+    label.appendChild(span);
+    list.appendChild(label);
+  });
+
+  document.getElementById("prevBtn").disabled = currentIdx === 0;
+  document.getElementById("nextBtn").classList.toggle("hidden", currentIdx === total - 1);
+}
+
+function handleSelect(optIdx) {
+  const qObj = questions[currentIdx];
+  if (qObj.multi) {
+    const pos = userAnswers[currentIdx].indexOf(optIdx);
+    if (pos === -1) {
+      userAnswers[currentIdx].push(optIdx);
+    } else {
+      userAnswers[currentIdx].splice(pos, 1);
+    }
+  } else {
+    userAnswers[currentIdx] = [optIdx];
+  }
+  renderNavGrid();
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) {
+    currentIdx--;
+    renderNavGrid();
+    renderQuestion();
+  }
+}
+
+function nextQuestion() {
+  if (currentIdx < questions.length - 1) {
+    currentIdx++;
+    renderNavGrid();
+    renderQuestion();
+  }
+}
+
+function confirmFinish() {
+  const unanswered = userAnswers.filter(a => a.length === 0).length;
+  if (unanswered > 0) {
+    const ok = confirm(`У вас остались вопросы без ответа (${unanswered} шт.). Вы уверены, что хотите завершить тест?`);
+    if (!ok) return;
+  }
+  showResults();
+}
+
+function formatDuration(ms) {
+  const totalSec = Math.floor(ms / 1000);
+  const mins = Math.floor(totalSec / 60);
+  const secs = totalSec % 60;
+  return `${mins} мин. ${secs} сек.`;
+}
+
+function getGrade(percent) {
+  if (percent >= 86) return "5 (Отлично)";
+  if (percent >= 71) return "4 (Хорошо)";
+  if (percent >= 51) return "3 (Удовлетворительно)";
+  return "2 (Неудовлетворительно)";
+}
+
+function showResults() {
+  const endTime = new Date();
+  const durationStr = formatDuration(endTime - startTime);
+
+  document.getElementById("quizScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+
+  let correctCount = 0;
+  const reviewList = document.getElementById("reviewList");
+  reviewList.innerHTML = "";
+
+  questions.forEach((qObj, idx) => {
+    const selectedIndices = [...userAnswers[idx]].sort();
+    const correctIndices = qObj.options
+      .map((o, i) => (o.correct ? i : -1))
+      .filter(i => i !== -1)
+      .sort();
+
+    const isCorrect =
+      selectedIndices.length === correctIndices.length &&
+      selectedIndices.every((val, i) => val === correctIndices[i]);
+
+    if (isCorrect) correctCount++;
+
+    const card = document.createElement("div");
+    card.className = "review-item " + (isCorrect ? "correct" : "wrong");
+
+    const qTitle = document.createElement("div");
+    qTitle.className = "review-q";
+    qTitle.textContent = `${idx + 1}. ${qObj.q}`;
+    card.appendChild(qTitle);
+
+    const userAnsDiv = document.createElement("div");
+    userAnsDiv.className = "review-ans " + (isCorrect ? "is-right" : "is-wrong");
+    const userTexts =
+      selectedIndices.length > 0
+        ? selectedIndices.map(i => qObj.options[i].text).join("; ")
+        : "Ответ не выбран";
+    userAnsDiv.innerHTML = `Ваш ответ: <span class="tag-user">${userTexts}</span> ${isCorrect ? "✓" : "✗"}`;
+    card.appendChild(userAnsDiv);
+
+    if (!isCorrect) {
+      const corrDiv = document.createElement("div");
+      corrDiv.className = "review-correct-list";
+      const corrTexts = correctIndices.map(i => qObj.options[i].text).join("; ");
+      corrDiv.textContent = `Правильный ответ: ${corrTexts}`;
+      card.appendChild(corrDiv);
+    }
+
+    const expDiv = document.createElement("div");
+    expDiv.className = "review-explanation";
+    expDiv.textContent = `Пояснение: ${qObj.explanation}`;
+    card.appendChild(expDiv);
+
+    reviewList.appendChild(card);
+  });
+
+  const total = questions.length;
+  const percent = Math.round((correctCount / total) * 100);
+
+  document.getElementById("resStudent").textContent = `${studentName} (группа ${studentGroup})`;
+  document.getElementById("resMeta").textContent = `Дата завершения: ${endTime.toLocaleString("ru-RU")}`;
+  document.getElementById("resGradeBadge").textContent = `Оценка: ${getGrade(percent)}`;
+  document.getElementById("resScore").textContent = `${correctCount} из ${total}`;
+  document.getElementById("resPercent").textContent = `${percent}%`;
+  document.getElementById("resTime").textContent = durationStr;
+}
+
+function restartQuiz() {
+  startTime = new Date();
+  prepareQuizData();
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("quizScreen").classList.remove("hidden");
+  renderNavGrid();
+  renderQuestion();
+}
+</script>
+</body>
+</html>
